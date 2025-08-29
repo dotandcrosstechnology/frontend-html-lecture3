@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Lists & Images - Week 1 Lecture 3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .instructor-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, #f8f9ff, #ffffff);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
+        }
+
+        .topic-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Recipe Section */
+        .recipe-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .ingredients {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .steps {
+            background: linear-gradient(135deg, #a8e6cf, #88d8a3);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .recipe-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        ol, ul {
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: #444;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .gallery-content {
+            padding: 1.5rem;
+        }
+
+        .gallery-content h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .gallery-content li {
+            padding: 0.25rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .gallery-content li:last-child {
+            border-bottom: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .recipe-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1>HTML Lists & Images</h1>
+                <p class="subtitle">Week 1 - Lecture 3</p>
+                <div class="instructor-info">
+                    <strong>Instructor:</strong> Anas Yousaf<br>
+                    <strong>Company:</strong> Dot and Cross Technology
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#topics">Topics</a></li>
+                <li><a href="#practice">Class Practice</a></li>
+                <li><a href="#hometask">Home Task</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Topics Section -->
+            <section id="topics" class="section">
+                <h2>Topics Covered</h2>
+                <div class="topics-grid">
+                    <div class="topic-card">
+                        <h3>Ordered Lists (ol)</h3>
+                        <p>Learn how to create numbered lists for sequential content like instructions, rankings, or step-by-step procedures.</p>
+                        <pre><code>&lt;ol&gt;
+  &lt;li&gt;First item&lt;/li&gt;
+  &lt;li&gt;Second item&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                    </div>
+                    
+                    <div class="topic-card">
+                        <h3>Unordered Lists (ul)</h3>
+                        <p>Create bullet-point lists for items that don't need a specific order, like features, benefits, or categories.</p>
+                        <pre><code>&lt;ul&gt;
+  &lt;li&gt;Bullet item&lt;/li&gt;
+  &lt;li&gt;Another item&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                    </div>
+                    
+                    <div class="topic-card">
+                        <h3>Definition Lists (dl)</h3>
+                        <p>Perfect for glossaries, FAQs, or any content that pairs terms with their definitions or descriptions.</p>
+                        <pre><code>&lt;dl&gt;
+  &lt;dt&gt;Term&lt;/dt&gt;
+  &lt;dd&gt;Definition&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+                    </div>
+                    
+                    <div class="topic-card">
+                        <h3>Image Tags & Attributes</h3>
+                        <p>Master the img tag with essential attributes like src, alt, width, height, and responsive techniques.</p>
+                        <pre><code>&lt;img src="image.jpg" 
+     alt="Description" 
+     width="300"&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Class Practice Section -->
+            <section id="practice" class="section">
+                <h2>Class Practice: Recipe Page</h2>
+                <p style="text-align: center; margin-bottom: 2rem; color: #666;">Create a recipe page with ingredient lists and cooking steps with images</p>
+                
+                <div class="recipe-container">
+                    <div class="ingredients">
+                        <h3 style="color: #d63031; margin-bottom: 1rem;">🥘 Ingredients</h3>
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=200&fit=crop" alt="Fresh ingredients" class="recipe-image">
+                        <ul>
+                            <li>2 cups all-purpose flour</li>
+                            <li>1 tsp baking powder</li>
+                            <li>1/2 tsp salt</li>
+                            <li>1/4 cup sugar</li>
+                            <li>2 large eggs</li>
+                            <li>1 1/2 cups milk</li>
+                            <li>3 tbsp melted butter</li>
+                            <li>1 tsp vanilla extract</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="steps">
+                        <h3 style="color: #00b894; margin-bottom: 1rem;">👨‍🍳 Cooking Steps</h3>
+                        <img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=400&h=200&fit=crop" alt="Cooking process" class="recipe-image">
+                        <ol>
+                            <li>Mix dry ingredients in a large bowl</li>
+                            <li>In another bowl, whisk together wet ingredients</li>
+                            <li>Combine wet and dry ingredients until just mixed</li>
+                            <li>Heat pan over medium heat</li>
+                            <li>Pour 1/4 cup batter for each pancake</li>
+                            <li>Cook until bubbles form, then flip</li>
+                            <li>Cook for 1-2 minutes more until golden</li>
+                            <li>Serve hot with your favorite toppings</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Home Task Section -->
+            <section id="hometask" class="section">
+                <h2>Home Task: Photo Gallery</h2>
+                <p style="text-align: center; margin-bottom: 2rem; color: #666;">Create a photo gallery page with descriptions using lists and images</p>
+                
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=200&fit=crop" alt="Mountain landscape" class="gallery-img">
+                        <div class="gallery-content">
+                            <h3>Mountain Landscape</h3>
+                            <p>A breathtaking view of snow-capped mountains at sunrise.</p>
+                            <ul>
+                                <li><strong>Location:</strong> Swiss Alps</li>
+                                <li><strong>Season:</strong> Winter</li>
+                                <li><strong>Time:</strong> Golden Hour</li>
+                                <li><strong>Equipment:</strong> DSLR Camera</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&h=200&fit=crop" alt="Forest path" class="gallery-img">
+                        <div class="gallery-content">
+                            <h3>Forest Trail</h3>
+                            <p>A serene path through an ancient forest with dappled sunlight.</p>
+                            <ul>
+                                <li><strong>Location:</strong> Pacific Northwest</li>
+                                <li><strong>Season:</strong> Autumn</li>
+                                <li><strong>Time:</strong> Afternoon</li>
+                                <li><strong>Features:</strong> Old Growth Trees</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="Ocean sunset" class="gallery-img">
+                        <div class="gallery-content">
+                            <h3>Ocean Sunset</h3>
+                            <p>Vibrant colors paint the sky as the sun sets over the ocean.</p>
+                            <ul>
+                                <li><strong>Location:</strong> California Coast</li>
+                                <li><strong>Season:</strong> Summer</li>
+                                <li><strong>Time:</strong> Sunset</li>
+                                <li><strong>Colors:</strong> Orange, Pink, Purple</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1464822759844-d150baec3935?w=400&h=200&fit=crop" alt="City skyline" class="gallery-img">
+                        <div class="gallery-content">
+                            <h3>Urban Skyline</h3>
+                            <p>Modern city architecture illuminated against the night sky.</p>
+                            <ul>
+                                <li><strong>Location:</strong> Downtown District</li>
+                                <li><strong>Season:</strong> Spring</li>
+                                <li><strong>Time:</strong> Night</li>
+                                <li><strong>Style:</strong> Urban Photography</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; padding: 2rem 0; margin-top: 3rem;">
+        <div class="container">
+            <p>&copy; 2024 Dot and Cross Technology | HTML Week 1 - Lecture 3</p>
+            <p style="opacity: 0.8; margin-top: 0.5rem;">Instructor: Anas Yousaf</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.backdropFilter = 'blur(10px)';
+            } else {
+                nav.style.background = 'white';
+                nav.style.backdropFilter = 'none';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
